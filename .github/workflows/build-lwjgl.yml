@@ -1,0 +1,36 @@
+name: Build LWJGL natives
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    paths:
+      - "lwjgl/**"
+      - "scripts/build_natives_jar.py"
+      - "scripts/common.py"
+      - "scripts/update_pins.py"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: LWJGL ARM64 natives (${{ matrix.minecraft }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ["1.8.9", "1.12.2"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify, merge and pack arm64 natives
+        run: python scripts/build_natives_jar.py --minecraft ${{ matrix.minecraft }} --out dist/lwjgl
+      - name: Upload natives jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: lwjgl-${{ matrix.minecraft }}
+          path: dist/lwjgl/*.jar
+          if-no-files-found: error

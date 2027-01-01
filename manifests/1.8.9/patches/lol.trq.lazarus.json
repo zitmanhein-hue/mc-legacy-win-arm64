@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "uid": "lol.trq.lazarus",
+  "name": "lol.trq.lazarus 0.5.0 (Forge 1.8.9 on modern Java)",
+  "version": "0.5.0",
+  "order": 50,
+  "mainClass": "lol.trq.lazarus.launch.Lazarus",
+  "libraries": [
+    {
+      "name": "lol.trq.lazarus:lol.trq.lazarus:0.5.0",
+      "downloads": {
+        "artifact": {
+          "path": "lol/trq/lazarus/lol.trq.lazarus/0.5.0/lol.trq.lazarus-0.5.0.jar",
+          "sha1": "2839feac4f18da5eaeffde6a0a26c38f8c6f453a",
+          "size": 3661116,
+          "url": "https://github.com/trq-lol/lol.trq.lazarus/releases/download/v0.5.0/lol.trq.lazarus-0.5.0.jar"
+        }
+      }
+    }
+  ]
+}

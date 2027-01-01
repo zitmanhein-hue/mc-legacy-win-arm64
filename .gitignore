@@ -1,0 +1,12 @@
+# Build and download output
+/dist/
+/work/
+*.part
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# Freebuff Desktop project metadata
+/.freebuff/

@@ -1,0 +1,57 @@
+name: Build runtime
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    paths:
+      - "runtime/**"
+      - "scripts/fetch_runtime.py"
+      - "scripts/common.py"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    name: Fetch and verify Temurin JRE (Windows AArch64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download, verify checksum and PE headers
+        run: python scripts/fetch_runtime.py --out-dir dist --work-dir work
+      - name: Upload runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime
+          path: dist/
+          if-no-files-found: error
+
+  smoke:
+    name: Run java.exe on a real Windows ARM64 runner
+    needs: fetch
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime
+          path: artifact
+      - name: Check native architecture and JVM flags
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifact/runtime
+          ./bin/java.exe -XshowSettings:properties -version 2>&1 | tee java-props.txt
+          grep -q "os.arch = aarch64" java-props.txt
+          ./bin/java.exe -Xms256m -Xmx256m \
+            -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=20 \
+            -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch \
+            -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M \
+            -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 \
+            -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 \
+            -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 \
+            -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 \
+            -Dfile.encoding=UTF-8 -version

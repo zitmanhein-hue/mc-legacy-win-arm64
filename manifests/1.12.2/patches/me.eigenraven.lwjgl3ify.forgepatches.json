@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "uid": "me.eigenraven.lwjgl3ify.forgepatches",
+  "name": "LWJGL3ify Early Classpath",
+  "version": "1.0.1",
+  "order": 3,
+  "+jvmArgs": [
+    "-Dfile.encoding=UTF-8",
+    "-Djava.system.class.loader=com.gtnewhorizons.retrofuturabootstrap.RfbSystemClassLoader",
+    "-Djava.security.manager=allow",
+    "--add-opens",
+    "java.base/jdk.internal.loader=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.net=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.nio=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.io=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.lang=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.lang.invoke=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.lang.ref=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.util.concurrent.locks=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.lang.reflect=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.security=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.text=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.util=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/jdk.internal.reflect=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/sun.nio.ch=ALL-UNNAMED",
+    "--add-opens",
+    "jdk.naming.dns/com.sun.jndi.dns=ALL-UNNAMED,java.naming",
+    "--add-opens",
+    "java.desktop/sun.awt=ALL-UNNAMED",
+    "--add-opens",
+    "java.desktop/sun.awt.image=ALL-UNNAMED",
+    "--add-opens",
+    "java.desktop/com.sun.imageio.plugins.png=ALL-UNNAMED",
+    "--add-opens",
+    "jdk.dynalink/jdk.dynalink.beans=ALL-UNNAMED",
+    "--add-opens",
+    "java.sql.rowset/javax.sql.rowset.serial=ALL-UNNAMED"
+  ],
+  "libraries": [
+    {
+      "name": "me.eigenraven.lwjgl3ify:lwjgl3ify:1.0.1:forgePatches",
+      "downloads": {
+        "artifact": {
+          "path": "me/eigenraven/lwjgl3ify/lwjgl3ify/1.0.1/lwjgl3ify-1.0.1-forgePatches.jar",
+          "sha1": "04b37cc8ecb7ea5fd1139aa209017715ccc95bb0",
+          "size": 6629672,
+          "url": "https://github.com/TwilightFlower/lwjgl3ify/releases/download/1.0.1/lwjgl3ify-1.0.1-forgePatches.jar"
+        }
+      }
+    }
+  ]
+}

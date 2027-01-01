@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "note": "JVM flags for the native ARM64 runtime (Eclipse Temurin 21). Shared flags apply to both Minecraft versions. After an edit, run: python scripts/generate_manifests.py",
+  "compatible_java_majors": [
+    21
+  ],
+  "shared": [
+    "-Xms1G",
+    "-Xmx4G",
+    "-XX:+UseG1GC",
+    "-XX:+ParallelRefProcEnabled",
+    "-XX:MaxGCPauseMillis=20",
+    "-XX:+UnlockExperimentalVMOptions",
+    "-XX:+DisableExplicitGC",
+    "-XX:+AlwaysPreTouch",
+    "-XX:G1NewSizePercent=30",
+    "-XX:G1MaxNewSizePercent=40",
+    "-XX:G1HeapRegionSize=8M",
+    "-XX:G1ReservePercent=20",
+    "-XX:G1HeapWastePercent=5",
+    "-XX:G1MixedGCCountTarget=4",
+    "-XX:InitiatingHeapOccupancyPercent=15",
+    "-XX:G1MixedGCLiveThresholdPercent=90",
+    "-XX:G1RSetUpdatingPauseTimePercent=5",
+    "-XX:SurvivorRatio=32",
+    "-XX:+PerfDisableSharedMem",
+    "-XX:MaxTenuringThreshold=1",
+    "-Dfile.encoding=UTF-8"
+  ],
+  "per_version": {
+    "1.8.9": [
+      "--enable-native-access=ALL-UNNAMED"
+    ],
+    "1.12.2": []
+  }
+}
