@@ -13,8 +13,9 @@ The Java runtime, the graphics bridge and the audio bridge are all native ARM64 
 | Graphics and audio | LWJGL 3 with `natives-windows-arm64` DLLs | 1.8.9: 3.4.3, 1.12.2: 3.3.3 (`lwjgl/lwjgl.json`) |
 | 1.8.9 launch layer | lol.trq.lazarus (Forge 1.8.9 on modern Java, LWJGL 3) | 0.5.0 |
 | 1.12.2 launch layer | lwjgl3ify + MixinBooter (Forge 1.12.2 on modern Java, LWJGL 3) | 1.0.1 + 12.8 |
-| Client manifests | PrismLauncher / MultiMC patch JSON | `manifests/` |
+| Client manifests | Optional PrismLauncher / MultiMC patch JSON | `manifests/` |
 | JVM tuning | G1 flags for short pauses and stable frame times | `config/jvm-args.json` |
+| Any launcher | Launcher-agnostic profile, class path and fetch script | `scripts/launch_config.py`, `scripts/fetch_artifacts.py`, `docs/ANY_LAUNCHER.md` |
 
 ## Java 8: read this first
 
@@ -32,15 +33,16 @@ If a native Windows ARM64 JDK 8 build appears later, change `runtime/runtime.jso
 - `build-runtime.yml` runs the extracted runtime on GitHub's Windows ARM64 runner (`windows-11-arm`), checks `os.arch = aarch64` and checks that each tuning JVM flag is accepted.
 - CI does **not** start Minecraft: the hosted ARM64 runner has no GPU. FPS, frame time and input latency still need a measurement on a real Windows ARM64 device. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
-## Quick start (PrismLauncher)
+## Quick start
 
-Full steps, pinned links and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
+Full steps for PrismLauncher: [docs/INSTALL.md](docs/INSTALL.md).
+Full steps for any launcher: [docs/ANY_LAUNCHER.md](docs/ANY_LAUNCHER.md).
 
-1. Get the runtime: build it with `python scripts/fetch_runtime.py --out-dir dist`, or use the release zip.
-2. Create a Minecraft 1.8.9 + Forge 11.15.1.2318 instance, or a 1.12.2 + Forge 14.23.5.2860 instance.
-3. Copy `manifests/<version>/patches/*.json` into `instances/<instance>/patches/`.
-4. For 1.12.2, put `lwjgl3ify-1.0.1.jar` and `mixinbooter-12.8.jar` into `instances/<instance>/minecraft/mods/`.
-5. Set the instance Java path to `...\runtime\bin\javaw.exe`.
+1. Get the runtime: `python scripts/fetch_runtime.py --out-dir dist`, or use the release zip.
+2. Get the libraries: `python scripts/fetch_artifacts.py --minecraft 1.8.9 --out-dir dist/artifacts` (and `1.12.2`).
+3. Create a Minecraft 1.8.9 + Forge 11.15.1.2318 instance, or a 1.12.2 + Forge 14.23.5.2860 instance.
+4. Set the Java path to `...\runtime\bin\javaw.exe`.
+5. Set the main class, JVM arguments and class path from `dist/artifacts/<version>/` (see docs/ANY_LAUNCHER.md). PrismLauncher / MultiMC users can instead copy `manifests/<version>/patches/*.json`.
 
 ## Layout
 

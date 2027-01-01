@@ -1,5 +1,7 @@
 # Install (PrismLauncher, Windows ARM64)
 
+For a launcher other than PrismLauncher, see [ANY_LAUNCHER.md](ANY_LAUNCHER.md).
+
 This guide sets up one instance for Minecraft 1.8.9 and one for 1.12.2. The result uses a native ARM64 Java runtime and native ARM64 LWJGL 3 libraries. Nothing runs as x64 emulation.
 
 ## 0. Requirements
