@@ -1,9 +1,8 @@
 # Use with any launcher (Windows ARM64)
 
 The runtime, LWJGL 3 natives, JVM flags and launch layers in this repository are
-launcher-agnostic. The files under `manifests/<version>/patches/` are only one
-format (PrismLauncher / MultiMC patch JSON). Any launcher can use the same
-artifacts by following the steps below.
+launcher-agnostic. Every launcher uses the same artifacts by following the
+steps below.
 
 ## 1. Get the native runtime
 
@@ -71,11 +70,12 @@ Start the game, then check Task Manager → Details → Platform for `javaw.exe`
 It must say `ARM64`. If it says `x64`, the launcher is still using its own
 Java or an x64 runtime.
 
-## PrismLauncher / MultiMC shortcut
 
-For PrismLauncher or MultiMC, copy `manifests/<version>/patches/*.json` into
-`instances/<name>/patches/` instead of steps 5-7. The patch files contain the
-same values with pinned URLs and SHA-1 hashes.
+## JSON patch files shortcut
+
+Launchers that support JSON patch files can use `manifests/<version>/patches/*.json`
+instead of steps 5-7. The patch files contain the same values with pinned URLs
+and SHA-1 hashes.
 
 ## Inspect the profile
 

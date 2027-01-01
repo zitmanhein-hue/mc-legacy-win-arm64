@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the drop-in PrismLauncher / MultiMC patch JSON files.
+"""Generate the drop-in JSON patch files.
 
 Inputs (pinned in the repo):
   lwjgl/lwjgl.json       LWJGL 3 versions, modules and verified artifact data

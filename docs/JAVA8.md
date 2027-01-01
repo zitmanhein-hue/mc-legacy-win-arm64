@@ -17,15 +17,14 @@ The alternative that works today, with zero x64 emulation:
 2. Replace the x86 LWJGL 2 binaries with native ARM64 LWJGL 3 binaries.
 3. Use the launch layers that make old Forge work on modern Java: lol.trq.lazarus for 1.8.9, lwjgl3ify for 1.12.2.
 
-This is what `manifests/` and `runtime/runtime.json` implement. Java 21 also brings a better JIT, G1 improvements and modern GC choices, which help frame times.
+This is what `runtime/runtime.json` and the JVM flags implement. Java 21 also brings a better JIT, G1 improvements and modern GC choices, which help frame times.
 
 ## If a native Windows ARM64 JDK 8 build appears
 
 1. Put its URL, size and SHA-256 into `runtime/runtime.json` and set `"java_major": 8`.
 2. Set `compatible_java_majors` in `config/jvm-args.json` to `[8]`.
 3. Remove flags that need Java 9+ (`--enable-native-access`, `--add-opens` in `config/launchers.json`) and `-Djava.security.manager=allow`.
-4. Drop `manifests/*/patches/zz-mc-legacy-win-arm64.json` only if the stock x64 Java 8 launch ever fails on ARM64 (it runs under emulation, so that is not needed for correctness).
-5. Run `python scripts/generate_manifests.py` and `python scripts/verify_repo.py --online`.
+4. Run `python scripts/verify_repo.py --online`.
 
 Watch these places for news:
 

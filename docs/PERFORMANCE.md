@@ -29,12 +29,12 @@ Why each group matters for frame times:
 Tuning advice:
 
 - **Heap size.** `-Xms1G -Xmx4G` suits most systems. If you have RAM to spare, use a larger heap and set minimum close to maximum, for example `-Xms4G -Xmx4G` with `AlwaysPreTouch`. Stay below 32 GB so compressed oops stay on (the JVM default).
-- **Prism's memory setting.** Prism also passes memory arguments. If Prism overrides the values from the patch, set the same numbers in Prism's Java settings (see `docs/INSTALL.md`, troubleshooting).
+- **Launcher memory setting.** Some launchers also pass memory arguments. If a launcher overrides the values from the JVM flags, set the same numbers in that launcher's Java settings.
 - **Very large heaps / heavy modpacks.** Consider generational ZGC instead of the G1 flags: keep `-Xms`/`-Xmx`, remove the G1 flags and add `-XX:+UseZGC -XX:+ZGenerational` (Java 21). ZGC has sub-millisecond pauses but uses more CPU and memory. Compare on your device.
 - **Do not add** `-XX:TieredStopAtLevel=1` (slower steady-state rendering), `-XX:+UseLargePages` (needs the `SeLockMemoryPrivilege` Windows right, otherwise the JVM fails or ignores it), or x64-only flags.
 - **ARM64 notes.** Compressed oops and compressed class pointers are on by default on Windows AArch64. Tiered compilation (C1 then C2) is on by default and is the right choice for steady FPS. No ARM64-specific flag is required.
 
-After any edit, run `python scripts/generate_manifests.py`, then copy the updated `zz-mc-legacy-win-arm64.json` into the instance, or re-run `python scripts/verify_repo.py --online`.
+After any edit, re-run `python scripts/verify_repo.py --online`.
 
 ## Input latency and frame pacing
 
@@ -47,7 +47,7 @@ After any edit, run `python scripts/generate_manifests.py`, then copy the update
 ## Graphics driver
 
 - Minecraft uses OpenGL. Check which OpenGL driver your ARM64 GPU uses: the GPU vendor's native ARM64 OpenGL driver is the direct path.
-- If OpenGL is only available through a D3D12 translation layer supplied by the GPU driver, the path is still pure ARM64 (no x64 emulation), but the extra translation can add frame time. Nothing in this repository can avoid that; the manifests only make sure the Java side is native.
+- If OpenGL is only available through a D3D12 translation layer supplied by the GPU driver, the path is still pure ARM64 (no x64 emulation), but the extra translation can add frame time. Nothing in this repository can avoid that; the JVM flags only make sure the Java side is native.
 - Remove or avoid overlay tools and screen recorders that inject x64 DLLs into the process; they would reintroduce x64 code into the game process. Check Task Manager's Platform column if unsure.
 
 ## How to measure

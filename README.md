@@ -13,7 +13,7 @@ The Java runtime, the graphics bridge and the audio bridge are all native ARM64 
 | Graphics and audio | LWJGL 3 with `natives-windows-arm64` DLLs | 1.8.9: 3.4.3, 1.12.2: 3.3.3 (`lwjgl/lwjgl.json`) |
 | 1.8.9 launch layer | lol.trq.lazarus (Forge 1.8.9 on modern Java, LWJGL 3) | 0.5.0 |
 | 1.12.2 launch layer | lwjgl3ify + MixinBooter (Forge 1.12.2 on modern Java, LWJGL 3) | 1.0.1 + 12.8 |
-| Client manifests | Optional PrismLauncher / MultiMC patch JSON | `manifests/` |
+| Client manifests | Optional JSON patch files for launchers that support them | `manifests/` |
 | JVM tuning | G1 flags for short pauses and stable frame times | `config/jvm-args.json` |
 | Any launcher | Launcher-agnostic profile, class path and fetch script | `scripts/launch_config.py`, `scripts/fetch_artifacts.py`, `docs/ANY_LAUNCHER.md` |
 
@@ -35,14 +35,13 @@ If a native Windows ARM64 JDK 8 build appears later, change `runtime/runtime.jso
 
 ## Quick start
 
-Full steps for PrismLauncher: [docs/INSTALL.md](docs/INSTALL.md).
 Full steps for any launcher: [docs/ANY_LAUNCHER.md](docs/ANY_LAUNCHER.md).
 
 1. Get the runtime: `python scripts/fetch_runtime.py --out-dir dist`, or use the release zip.
 2. Get the libraries: `python scripts/fetch_artifacts.py --minecraft 1.8.9 --out-dir dist/artifacts` (and `1.12.2`).
 3. Create a Minecraft 1.8.9 + Forge 11.15.1.2318 instance, or a 1.12.2 + Forge 14.23.5.2860 instance.
 4. Set the Java path to `...\runtime\bin\javaw.exe`.
-5. Set the main class, JVM arguments and class path from `dist/artifacts/<version>/` (see docs/ANY_LAUNCHER.md). PrismLauncher / MultiMC users can instead copy `manifests/<version>/patches/*.json`.
+5. Set the main class, JVM arguments and class path from `dist/artifacts/<version>/` (see docs/ANY_LAUNCHER.md). Launchers that support JSON patches can instead copy `manifests/<version>/patches/*.json`.
 
 ## Layout
 
@@ -51,7 +50,7 @@ runtime/runtime.json      pinned native ARM64 Java runtime
 lwjgl/lwjgl.json          pinned LWJGL 3 versions, modules, ARM64 natives
 config/jvm-args.json      JVM tuning flags (shared + per Minecraft version)
 config/launchers.json     pinned launcher jars and lwjgl3ify JVM args
-manifests/<mc>/patches/   generated drop-in PrismLauncher / MultiMC patches
+manifests/<mc>/patches/   generated drop-in JSON patch files
 scripts/                  pin update, manifest generation, verification, build helpers
 docs/                     architecture, Java 8 status, install, performance
 .github/workflows/        CI, runtime build + ARM64 smoke test, natives build, release

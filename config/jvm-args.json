@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "JVM flags for the native ARM64 runtime (Eclipse Temurin 21). Shared flags apply to both Minecraft versions. After an edit, run: python scripts/generate_manifests.py",
+  "note": "JVM flags for the native ARM64 runtime (Eclipse Temurin 21). Shared flags apply to both Minecraft versions. After an edit, run: python scripts/verify_repo.py --online",
   "compatible_java_majors": [
     21
   ],

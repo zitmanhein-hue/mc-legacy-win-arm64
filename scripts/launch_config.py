@@ -6,7 +6,7 @@ the native ARM64 Java runtime, the main class, the full JVM argument list,
 every LWJGL 3 and launch-layer jar (URL, SHA-256, size, Maven path), the
 1.12.2 mod jars, and the combined natives jar name.
 
-PrismLauncher / MultiMC users can keep using manifests/<version>/patches/.
+Launchers that support JSON patches can keep using manifests/<version>/patches/.
 Every other launcher can use this profile plus scripts/fetch_artifacts.py.
 """
 
@@ -126,7 +126,7 @@ def build_profile(mc_version):
             "Set the main class to %s." % main_class,
             "Add every entry in 'libraries' to the class path.",
             "For 1.12.2, put every entry in 'mods' into the mods directory.",
-            "PrismLauncher / MultiMC users can instead copy manifests/%s/patches/*.json." % mc_version,
+            "Launchers that support JSON patches can instead copy manifests/%s/patches/*.json." % mc_version,
         ],
     }
     return profile
